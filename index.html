@@ -152,6 +152,11 @@
             background: none;
             cursor: pointer;
             padding: 2px 4px;
+            transition: transform 0.1s ease;
+        }
+
+        .play-btn.playing {
+            transform: scale(1.15);
         }
 
         .mini-text {
@@ -194,7 +199,7 @@
     <header>
         <h1>Phonics – Learn to Read</h1>
         <p>Простые звуки, слова с переводом и короткие тексты</p>
-        <p class="small-note">Позже сюда можно добавить аудио (Python + edge-tts).</p>
+        <p class="small-note">Аудио-файлы создаём Python-скриптом и слушаем по кнопкам 🔊.</p>
 
         <!-- MINI NAV FOR QUICK JUMP -->
         <div class="nav-phonics">
@@ -1078,12 +1083,71 @@
     </section>
 
     <footer>
-        Здесь только структура. Аудио-файлы создаём Python-скриптом и подключаем по <code>data-audio</code>.
+        Аудио-файлы лежат в папке <code>audio/</code>. Кнопки 🔊 проигрывают их прямо на странице.
     </footer>
 </div>
 
-<!-- Позже можно добавить player.js, который будет проигрывать файлы из data-audio -->
-<!-- <script src="player.js"></script> -->
+<!-- Один общий аудиоплеер для всех кнопок -->
+<audio id="audio-player" preload="none"></audio>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const player = document.getElementById('audio-player');
+    let currentBtn = null;
+
+    function playFromButton(btn) {
+        const src = btn.dataset.audio;
+        if (!src) {
+            console.warn('No data-audio on button:', btn);
+            return;
+        }
+
+        // Если нажали ту же кнопку и сейчас уже играет — пауза
+        if (currentBtn === btn && !player.paused && player.src.includes(src)) {
+            player.pause();
+            btn.classList.remove('playing');
+            currentBtn = null;
+            return;
+        }
+
+        // Снять подсветку со старой кнопки
+        if (currentBtn) {
+            currentBtn.classList.remove('playing');
+        }
+
+        currentBtn = btn;
+        btn.classList.add('playing');
+
+        // Установить новый src и проиграть
+        player.src = src;
+        player.play().catch(err => {
+            console.error('Playback error:', err);
+        });
+    }
+
+    // Навешиваем обработчики на все кнопки
+    document.querySelectorAll('.play-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            playFromButton(btn);
+        });
+    });
+
+    // Когда трек закончился — убрать подсветку
+    player.addEventListener('ended', function () {
+        if (currentBtn) {
+            currentBtn.classList.remove('playing');
+            currentBtn = null;
+        }
+    });
+
+    // Если плеер поставили на паузу другими способами
+    player.addEventListener('pause', function () {
+        if (currentBtn && player.paused) {
+            currentBtn.classList.remove('playing');
+        }
+    });
+});
+</script>
 
 </body>
 </html>
