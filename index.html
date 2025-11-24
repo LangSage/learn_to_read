@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phonics – Learn to Read in English</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* PHONE VERSION – SIMPLE VERTICAL LAYOUT */
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f4f4f4;
+            color: #222;
+        }
+
+        .app {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px 14px 24px;
+            box-sizing: border-box;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        header h1 {
+            font-size: 1.6rem;
+            margin: 0 0 6px;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .small-note {
+            margin-top: 6px;
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        .nav-phonics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0 16px;
+        }
+
+        .nav-phonics a {
+            text-decoration: none;
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: #ffffff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            color: #333;
+        }
+
+        section.phonics-block {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 14px 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        section h2 {
+            font-size: 1.1rem;
+            margin-top: 0;
+            margin-bottom: 4px;
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .category-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #999;
+            margin-bottom: 6px;
+        }
+
+        .sound-label {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #fce4ec;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .sound-label span {
+            font-weight: 700;
+        }
+
+        .phonics-rule {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .examples-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 10px 0 4px;
+        }
+
+        .examples-list {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .examples-list li {
+            padding: 6px 8px;
+            border-radius: 8px;
+            margin-bottom: 4px;
+            background: #f7f7f7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+
+        .word-main {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .word-en {
+            font-weight: 600;
+        }
+
+        .word-ru {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .play-btn {
+            font-size: 1.1rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            padding: 2px 4px;
+        }
+
+        .mini-text {
+            margin-top: 8px;
+        }
+
+        .mini-text-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .easy-text-line {
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        .easy-text-line span {
+            background: #fff8e1;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        .mini-translation {
+            font-size: 0.8rem;
+            color: #777;
+            margin-bottom: 4px;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #777;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+    <header>
+        <h1>Phonics – Learn to Read</h1>
+        <p>Простые звуки, слова с переводом и короткие тексты</p>
+        <p class="small-note">Позже сюда можно добавить аудио (Python + edge-tts).</p>
+
+        <!-- MINI NAV FOR QUICK JUMP -->
+        <div class="nav-phonics">
+            <a href="#short-a">short a</a>
+            <a href="#short-e">short e</a>
+            <a href="#short-i">short i</a>
+            <a href="#short-o">short o</a>
+            <a href="#short-u">short u</a>
+            <a href="#sh">sh</a>
+            <a href="#ch">ch</a>
+            <a href="#th">th</a>
+            <a href="#wh">wh</a>
+            <a href="#ck">ck</a>
+            <a href="#ng">ng</a>
+            <a href="#ai">ai</a>
+        </div>
+    </header>
+
+    <!-- ========== SHORT A ========== -->
+    <section class="phonics-block" id="short-a">
+        <div class="category-label">Vowels</div>
+        <h2>Short “a” /æ/ (cat)</h2>
+        <p class="tagline">
+            Буква <b>a</b> в коротких словах часто звучит как /æ/ – между «э» и «я».
+        </p>
+
+        <div class="sound-label">
+            Звук: <span>/æ/</span> &nbsp; буква: <span>a</span>
+        </div>
+
+        <p class="phonics-rule">
+            Тяни рот в сторону, как будто улыбаешься, и скажи коротко «эа» – это и есть звук /æ/.
+        </p>
+
+        <div class="examples-title">Слова с “a”:</div>
+        <ul class="examples-list">
+            <li>
+                <div class="word-main">
+                    <span class="word-en">cat</span>
+                    <span class="word-ru">кот / кошка 🐱</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_a_cat.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">dad</span>
+                    <span class="word-ru">папа 👨</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_a_dad.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">map</span>
+                    <span class="word-ru">карта 🗺️</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_a_map.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">bag</span>
+                    <span class="word-ru">сумка 🎒</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_a_bag.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">hat</span>
+                    <span class="word-ru">шляпа / шапка 🎩</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_a_hat.mp3">🔊</button>
+            </li>
+        </ul>
+
+        <div class="mini-text">
+            <div class="mini-text-title">Короткий текст:</div>
+
+            <div class="easy-text-line">
+                <span>Sam has a cat.</span>
+                <button class="play-btn" data-audio="audio/sentences/short_a_s1.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">У Сэма есть кот.</div>
+
+            <div class="easy-text-line">
+                <span>The cat is on a mat.</span>
+                <button class="play-btn" data-audio="audio/sentences/short_a_s2.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">Кот на коврике.</div>
+        </div>
+    </section>
+
+    <!-- ========== SHORT E ========== -->
+    <section class="phonics-block" id="short-e">
+        <div class="category-label">Vowels</div>
+        <h2>Short “e” /e/ (bed)</h2>
+        <p class="tagline">
+            Буква <b>e</b> в коротких словах часто звучит как /e/ – близко к русскому «э».
+        </p>
+
+        <div class="sound-label">
+            Звук: <span>/e/</span> &nbsp; буква: <span>e</span>
+        </div>
+
+        <p class="phonics-rule">
+            Открой рот немного и скажи короткое «э» – мягко, не слишком широко.
+        </p>
+
+        <div class="examples-title">Слова с “e”:</div>
+        <ul class="examples-list">
+            <li>
+                <div class="word-main">
+                    <span class="word-en">bed</span>
+                    <span class="word-ru">кровать 🛏️</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_e_bed.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">red</span>
+                    <span class="word-ru">красный 🔴</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_e_red.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">pen</span>
+                    <span class="word-ru">ручка ✒️</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_e_pen.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">leg</span>
+                    <span class="word-ru">нога 🦵</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_e_leg.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">hen</span>
+                    <span class="word-ru">курица (наседка) 🐔</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_e_hen.mp3">🔊</button>
+            </li>
+        </ul>
+
+        <div class="mini-text">
+            <div class="mini-text-title">Короткий текст:</div>
+
+            <div class="easy-text-line">
+                <span>Ben has a red pen.</span>
+                <button class="play-btn" data-audio="audio/sentences/short_e_s1.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">У Бена есть красная ручка.</div>
+
+            <div class="easy-text-line">
+                <span>The hen is in the bed.</span>
+                <button class="play-btn" data-audio="audio/sentences/short_e_s2.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">Курица на кровати.</div>
+        </div>
+    </section>
+
+    <!-- ========== SHORT I ========== -->
+    <section class="phonics-block" id="short-i">
+        <div class="category-label">Vowels</div>
+        <h2>Short “i” /ɪ/ (big)</h2>
+        <p class="tagline">
+            Буква <b>i</b> в коротких словах часто звучит как /ɪ/ – короткое «и».
+        </p>
+
+        <div class="sound-label">
+            Звук: <span>/ɪ/</span> &nbsp; буква: <span>i</span>
+        </div>
+
+        <p class="phonics-rule">
+            Скажи короткое, не растянутое «и», как в слове «мир», но очень быстро.
+        </p>
+
+        <div class="examples-title">Слова с “i”:</div>
+        <ul class="examples-list">
+            <li>
+                <div class="word-main">
+                    <span class="word-en">big</span>
+                    <span class="word-ru">большой 📦</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_i_big.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">pig</span>
+                    <span class="word-ru">свинья 🐷</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_i_pig.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">milk</span>
+                    <span class="word-ru">молоко 🥛</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_i_milk.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">fish</span>
+                    <span class="word-ru">рыба 🐟</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_i_fish.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">sit</span>
+                    <span class="word-ru">сидеть 🪑</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_i_sit.mp3">🔊</button>
+            </li>
+        </ul>
+
+        <div class="mini-text">
+            <div class="mini-text-title">Короткий текст:</div>
+
+            <div class="easy-text-line">
+                <span>Tim has a big pig.</span>
+                <button class="play-btn" data-audio="audio/sentences/short_i_s1.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">У Тима есть большая свинья.</div>
+
+            <div class="easy-text-line">
+                <span>I sit with a fish.</span>
+                <button class="play-btn" data-audio="audio/sentences/short_i_s2.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">Я сижу с рыбой.</div>
+        </div>
+    </section>
+
+    <!-- ========== SHORT O ========== -->
+    <section class="phonics-block" id="short-o">
+        <div class="category-label">Vowels</div>
+        <h2>Short “o” (dog)</h2>
+        <p class="tagline">
+            Буква <b>o</b> в коротких словах часто звучит как короткое «о».
+        </p>
+
+        <div class="sound-label">
+            Звук: <span>o (короткое)</span> &nbsp; буква: <span>o</span>
+        </div>
+
+        <p class="phonics-rule">
+            Представь, что говоришь быстро «но!», но оставь только короткое «о».
+        </p>
+
+        <div class="examples-title">Слова с “o”:</div>
+        <ul class="examples-list">
+            <li>
+                <div class="word-main">
+                    <span class="word-en">dog</span>
+                    <span class="word-ru">собака 🐶</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_o_dog.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">box</span>
+                    <span class="word-ru">коробка 📦</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_o_box.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">pot</span>
+                    <span class="word-ru">горшок / кастрюля 🍲</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_o_pot.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">mom</span>
+                    <span class="word-ru">мама 👩</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_o_mom.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">sock</span>
+                    <span class="word-ru">носок 🧦</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_o_sock.mp3">🔊</button>
+            </li>
+        </ul>
+
+        <div class="mini-text">
+            <div class="mini-text-title">Короткий текст:</div>
+
+            <div class="easy-text-line">
+                <span>A dog is on a box.</span>
+                <button class="play-btn" data-audio="audio/sentences/short_o_s1.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">Собака на коробке.</div>
+
+            <div class="easy-text-line">
+                <span>Mom has a hot pot.</span>
+                <button class="play-btn" data-audio="audio/sentences/short_o_s2.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">У мамы горячая кастрюля.</div>
+        </div>
+    </section>
+
+    <!-- ========== SHORT U ========== -->
+    <section class="phonics-block" id="short-u">
+        <div class="category-label">Vowels</div>
+        <h2>Short “u” /ʌ/ (sun)</h2>
+        <p class="tagline">
+            Буква <b>u</b> в коротких словах часто звучит как /ʌ/ – похоже на «а» в слове «банк».
+        </p>
+
+        <div class="sound-label">
+            Звук: <span>/ʌ/</span> &nbsp; буква: <span>u</span>
+        </div>
+
+        <p class="phonics-rule">
+            Скажи короткое «а», но немного более расслабленно – это /ʌ/.
+        </p>
+
+        <div class="examples-title">Слова с “u”:</div>
+        <ul class="examples-list">
+            <li>
+                <div class="word-main">
+                    <span class="word-en">sun</span>
+                    <span class="word-ru">солнце ☀️</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_u_sun.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">bus</span>
+                    <span class="word-ru">автобус 🚌</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_u_bus.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">cup</span>
+                    <span class="word-ru">чашка ☕</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_u_cup.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">mug</span>
+                    <span class="word-ru">кружка 🥤</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_u_mug.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">nut</span>
+                    <span class="word-ru">орех 🌰</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/short_u_nut.mp3">🔊</button>
+            </li>
+        </ul>
+
+        <div class="mini-text">
+            <div class="mini-text-title">Короткий текст:</div>
+
+            <div class="easy-text-line">
+                <span>The sun is up.</span>
+                <button class="play-btn" data-audio="audio/sentences/short_u_s1.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">Солнце высоко.</div>
+
+            <div class="easy-text-line">
+                <span>I sit in the bus with a cup.</span>
+                <button class="play-btn" data-audio="audio/sentences/short_u_s2.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">Я сижу в автобусе с чашкой.</div>
+        </div>
+    </section>
+
+    <!-- ========== SH ========== -->
+    <section class="phonics-block" id="sh">
+        <div class="category-label">Consonant teams</div>
+        <h2>“sh” (ship)</h2>
+        <p class="tagline">
+            Буквы <b>sh</b> вместе дают звук «ш».
+        </p>
+
+        <div class="sound-label">
+            Звук: <span>/ʃ/</span> &nbsp; буквы: <span>sh</span>
+        </div>
+
+        <p class="phonics-rule">
+            Скажи тихое «шшш» – как просишь тишину. Это звук /ʃ/.
+        </p>
+
+        <div class="examples-title">Слова с “sh”:</div>
+        <ul class="examples-list">
+            <li>
+                <div class="word-main">
+                    <span class="word-en">ship</span>
+                    <span class="word-ru">корабль 🚢</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/sh_ship.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">shop</span>
+                    <span class="word-ru">магазин 🏪</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/sh_shop.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">fish</span>
+                    <span class="word-ru">рыба 🐟</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/sh_fish.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">dish</span>
+                    <span class="word-ru">тарелка / блюдо 🍽️</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/sh_dish.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">brush</span>
+                    <span class="word-ru">щётка / кисть 🧹</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/sh_brush.mp3">🔊</button>
+            </li>
+        </ul>
+
+        <div class="mini-text">
+            <div class="mini-text-title">Короткий текст:</div>
+
+            <div class="easy-text-line">
+                <span>I see a big ship.</span>
+                <button class="play-btn" data-audio="audio/sentences/sh_s1.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">Я вижу большой корабль.</div>
+
+            <div class="easy-text-line">
+                <span>The shop has a red dish.</span>
+                <button class="play-btn" data-audio="audio/sentences/sh_s2.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">В магазине есть красное блюдо.</div>
+        </div>
+    </section>
+
+    <!-- ========== CH ========== -->
+    <section class="phonics-block" id="ch">
+        <div class="category-label">Consonant teams</div>
+        <h2>“ch” (chair)</h2>
+        <p class="tagline">
+            Буквы <b>ch</b> вместе часто дают звук «ч».
+        </p>
+
+        <div class="sound-label">
+            Звук: <span>/tʃ/</span> &nbsp; буквы: <span>ch</span>
+        </div>
+
+        <p class="phonics-rule">
+            Скажи быстро «тч» – получится английский звук /tʃ/.
+        </p>
+
+        <div class="examples-title">Слова с “ch”:</div>
+        <ul class="examples-list">
+            <li>
+                <div class="word-main">
+                    <span class="word-en">chin</span>
+                    <span class="word-ru">подбородок 😊</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ch_chin.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">chip</span>
+                    <span class="word-ru">чип / картофельная чипсина 🍟</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ch_chip.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">lunch</span>
+                    <span class="word-ru">обед 🍽️</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ch_lunch.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">bench</span>
+                    <span class="word-ru">скамейка 🪑</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ch_bench.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">chair</span>
+                    <span class="word-ru">стул 🪑</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ch_chair.mp3">🔊</button>
+            </li>
+        </ul>
+
+        <div class="mini-text">
+            <div class="mini-text-title">Короткий текст:</div>
+
+            <div class="easy-text-line">
+                <span>The child eats lunch.</span>
+                <button class="play-btn" data-audio="audio/sentences/ch_s1.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">Ребёнок ест обед.</div>
+
+            <div class="easy-text-line">
+                <span>I sit on a red chair.</span>
+                <button class="play-btn" data-audio="audio/sentences/ch_s2.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">Я сижу на красном стуле.</div>
+        </div>
+    </section>
+
+    <!-- ========== TH ========== -->
+    <section class="phonics-block" id="th">
+        <div class="category-label">Consonant teams</div>
+        <h2>“th” (this / thin)</h2>
+        <p class="tagline">
+            <b>th</b> даёт два звука: мягкий (межзубный звонкий) как в <b>this</b>, и глухой как в <b>thin</b>.
+        </p>
+
+        <div class="sound-label">
+            Звук: <span>/ð/ и /θ/</span> &nbsp; буквы: <span>th</span>
+        </div>
+
+        <p class="phonics-rule">
+            Высуни кончик языка между зубами и скажи «з» (получится /ð/) или «с» (получится /θ/).
+        </p>
+
+        <div class="examples-title">Слова с “th”:</div>
+        <ul class="examples-list">
+            <li>
+                <div class="word-main">
+                    <span class="word-en">thin</span>
+                    <span class="word-ru">тонкий / худой 🧍‍♂️</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/th_thin.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">thick</span>
+                    <span class="word-ru">толстый / густой 📚</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/th_thick.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">bath</span>
+                    <span class="word-ru">ванна 🛁</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/th_bath.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">this</span>
+                    <span class="word-ru">этот, это 👉</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/th_this.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">that</span>
+                    <span class="word-ru">тот, то 👈</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/th_that.mp3">🔊</button>
+            </li>
+        </ul>
+
+        <div class="mini-text">
+            <div class="mini-text-title">Короткий текст:</div>
+
+            <div class="easy-text-line">
+                <span>This is a thin pen.</span>
+                <button class="play-btn" data-audio="audio/sentences/th_s1.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">Это тонкая ручка.</div>
+
+            <div class="easy-text-line">
+                <span>That bath is hot.</span>
+                <button class="play-btn" data-audio="audio/sentences/th_s2.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">Та ванна горячая.</div>
+        </div>
+    </section>
+
+    <!-- ========== WH ========== -->
+    <section class="phonics-block" id="wh">
+        <div class="category-label">Consonant teams</div>
+        <h2>“wh” (what)</h2>
+        <p class="tagline">
+            Буквы <b>wh</b> в современных акцентах часто звучат как обычное «w» + гласная.
+        </p>
+
+        <div class="sound-label">
+            Звук: <span>/w/</span> &nbsp; буквы: <span>wh</span>
+        </div>
+
+        <p class="phonics-rule">
+            Сложи губы трубочкой и скажи «у», но без голоса – получится /w/.
+        </p>
+
+        <div class="examples-title">Слова с “wh”:</div>
+        <ul class="examples-list">
+            <li>
+                <div class="word-main">
+                    <span class="word-en">what</span>
+                    <span class="word-ru">что? ❓</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/wh_what.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">when</span>
+                    <span class="word-ru">когда? ⏰</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/wh_when.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">where</span>
+                    <span class="word-ru">где? 📍</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/wh_where.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">which</span>
+                    <span class="word-ru">который? / какой? 🔀</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/wh_which.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">white</span>
+                    <span class="word-ru">белый ⚪</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/wh_white.mp3">🔊</button>
+            </li>
+        </ul>
+
+        <div class="mini-text">
+            <div class="mini-text-title">Короткий текст:</div>
+
+            <div class="easy-text-line">
+                <span>What is in the white box?</span>
+                <button class="play-btn" data-audio="audio/sentences/wh_s1.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">Что в белой коробке?</div>
+
+            <div class="easy-text-line">
+                <span>When can we go?</span>
+                <button class="play-btn" data-audio="audio/sentences/wh_s2.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">Когда мы можем пойти?</div>
+        </div>
+    </section>
+
+    <!-- ========== CK ========== -->
+    <section class="phonics-block" id="ck">
+        <div class="category-label">Consonant teams</div>
+        <h2>“ck” (duck)</h2>
+        <p class="tagline">
+            Буквы <b>ck</b> вместе обычно дают один звук «к» в конце слога.
+        </p>
+
+        <div class="sound-label">
+            Звук: <span>/k/</span> &nbsp; буквы: <span>ck</span>
+        </div>
+
+        <p class="phonics-rule">
+            После короткой гласной часто пишут <b>ck</b>, но слышим просто «к».
+        </p>
+
+        <div class="examples-title">Слова с “ck”:</div>
+        <ul class="examples-list">
+            <li>
+                <div class="word-main">
+                    <span class="word-en">duck</span>
+                    <span class="word-ru">утка 🦆</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ck_duck.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">rock</span>
+                    <span class="word-ru">камень / скала 🪨</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ck_rock.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">sock</span>
+                    <span class="word-ru">носок 🧦</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ck_sock.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">clock</span>
+                    <span class="word-ru">часы (настенные) ⏰</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ck_clock.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">back</span>
+                    <span class="word-ru">спина / назад ↩️</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ck_back.mp3">🔊</button>
+            </li>
+        </ul>
+
+        <div class="mini-text">
+            <div class="mini-text-title">Короткий текст:</div>
+
+            <div class="easy-text-line">
+                <span>The duck is on a rock.</span>
+                <button class="play-btn" data-audio="audio/sentences/ck_s1.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">Утка на скале.</div>
+
+            <div class="easy-text-line">
+                <span>I have a black sock and a clock.</span>
+                <button class="play-btn" data-audio="audio/sentences/ck_s2.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">У меня есть чёрный носок и часы.</div>
+        </div>
+    </section>
+
+    <!-- ========== NG ========== -->
+    <section class="phonics-block" id="ng">
+        <div class="category-label">Consonant teams</div>
+        <h2>“ng” (sing)</h2>
+        <p class="tagline">
+            Буквы <b>ng</b> вместе дают носовой звук, как в слове «сонг».
+        </p>
+
+        <div class="sound-label">
+            Звук: <span>/ŋ/</span> &nbsp; буквы: <span>ng</span>
+        </div>
+
+        <p class="phonics-rule">
+            Скажи «н», но сзади, в носу, и не закрывай полностью рот – получится /ŋ/.
+        </p>
+
+        <div class="examples-title">Слова с “ng”:</div>
+        <ul class="examples-list">
+            <li>
+                <div class="word-main">
+                    <span class="word-en">ring</span>
+                    <span class="word-ru">кольцо 💍</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ng_ring.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">song</span>
+                    <span class="word-ru">песня 🎵</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ng_song.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">long</span>
+                    <span class="word-ru">длинный 📏</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ng_long.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">king</span>
+                    <span class="word-ru">король 👑</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ng_king.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">sing</span>
+                    <span class="word-ru">петь 🎤</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ng_sing.mp3">🔊</button>
+            </li>
+        </ul>
+
+        <div class="mini-text">
+            <div class="mini-text-title">Короткий текст:</div>
+
+            <div class="easy-text-line">
+                <span>I sing a long song.</span>
+                <button class="play-btn" data-audio="audio/sentences/ng_s1.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">Я пою длинную песню.</div>
+
+            <div class="easy-text-line">
+                <span>The king has a gold ring.</span>
+                <button class="play-btn" data-audio="audio/sentences/ng_s2.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">У короля есть золотое кольцо.</div>
+        </div>
+    </section>
+
+    <!-- ========== AI ========== -->
+    <section class="phonics-block" id="ai">
+        <div class="category-label">Vowel teams</div>
+        <h2>“ai” (rain)</h2>
+        <p class="tagline">
+            Буквы <b>ai</b> вместе дают звук /eɪ/, как в слове <b>rain</b>.
+        </p>
+
+        <div class="sound-label">
+            Звук: <span>/eɪ/</span> &nbsp; буквы: <span>ai</span>
+        </div>
+
+        <p class="phonics-rule">
+            Начни с короткого «э» и плавно перейди к «й» – получится /eɪ/.
+        </p>
+
+        <div class="examples-title">Слова с “ai”:</div>
+        <ul class="examples-list">
+            <li>
+                <div class="word-main">
+                    <span class="word-en">rain</span>
+                    <span class="word-ru">дождь 🌧️</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ai_rain.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">train</span>
+                    <span class="word-ru">поезд 🚆</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ai_train.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">snail</span>
+                    <span class="word-ru">улитка 🐌</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ai_snail.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">tail</span>
+                    <span class="word-ru">хвост 🐕</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ai_tail.mp3">🔊</button>
+            </li>
+            <li>
+                <div class="word-main">
+                    <span class="word-en">sail</span>
+                    <span class="word-ru">плыть под парусом / парус ⛵</span>
+                </div>
+                <button class="play-btn" data-audio="audio/words/ai_sail.mp3">🔊</button>
+            </li>
+        </ul>
+
+        <div class="mini-text">
+            <div class="mini-text-title">Короткий текст:</div>
+
+            <div class="easy-text-line">
+                <span>It will rain today.</span>
+                <button class="play-btn" data-audio="audio/sentences/ai_s1.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">Сегодня будет дождь.</div>
+
+            <div class="easy-text-line">
+                <span>The train is on the rail.</span>
+                <button class="play-btn" data-audio="audio/sentences/ai_s2.mp3">🔊</button>
+            </div>
+            <div class="mini-translation">Поезд стоит на рельсе.</div>
+        </div>
+    </section>
+
+    <footer>
+        Здесь только структура. Аудио-файлы создаём Python-скриптом и подключаем по <code>data-audio</code>.
+    </footer>
+</div>
+
+<!-- Позже можно добавить player.js, который будет проигрывать файлы из data-audio -->
+<!-- <script src="player.js"></script> -->
+
+</body>
+</html>
